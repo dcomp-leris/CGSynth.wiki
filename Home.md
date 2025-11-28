@@ -31,12 +31,16 @@ CGSynth synthesizes realistic cloud-gaming traffic and validates QoE under contr
 - `evaluation/`: analyses and plots
 
 ## Environments and Dependencies
-- Frame generation and general tooling: Python 3.8 (recommended)
-- Quality metrics tools: Python 3.12.2
-- CGReplay player: OpenCV with GStreamer support
-- FFmpeg is required; optional: FFmpeg with VMAF + libvmaf for perceptual metrics
+- **Frame generation and general tooling**: Python 3.8 (recommended, separate venv)
+- **CGReplay player/server**: Python 3.10 virtual environment created with `--system-site-packages`, using:
+  - GI / PyGObject from system packages (`python3-gi`, `gobject-introspection`, etc.)
+  - OpenCV built with GStreamer support
+  - GStreamer H.264 encoder plugins (`x264enc` via `gstreamer1.0-plugins-ugly` and related packages)
+  - `libzbar` system libraries for QR/barcode support
+- **Quality metrics tools**: Python 3.12.2 (dedicated venv)
+- **System tools**: FFmpeg (optionally with VMAF + `libvmaf`), `tshark` for live PCAP capture, `xterm` for Mininet-based experiments
 
-See the build guides in this wiki for detailed setup.
+See the build guides and troubleshooting pages in this wiki for detailed setup.
 
 ## Contributing
 If you find gaps in this wiki or want to add new experiments, open an issue/PR in the main repo and propose wiki changes here.

@@ -10,6 +10,7 @@ End-to-end payload path through realistic network encapsulation.
 - Python 3.6+
 - Scapy (`pip install scapy`)
 - FFmpeg installed and available on PATH
+ - `tshark` (Wireshark CLI) if you want to capture live RTP traffic into PCAP during experiments (typically run with `sudo`)
 
 Install python deps:
 ```bash
